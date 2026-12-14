@@ -1,0 +1,68 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "json",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5001"
+    },
+    {
+      "url": ""
+    }
+  ],
+  "paths": {
+    "/api/Tasks": {
+      "post": {
+        "summary": "Creating Tasks",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "isCompleted": {
+                    "type": "boolean"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                }
+              },
+              "example": {
+                "title": "Game",
+                "description": "Ram is Playing Mobile Games",
+                "isCompleted": true,
+                "dueDate": "2026-12-15"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Task by id",
+        "responses": {}
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Get all Tasks",
+        "responses": {}
+      },
+      "put": {
+        "summary": "Update Task by id",
+        "responses": {}
+      }
+    }
+  }
+}
